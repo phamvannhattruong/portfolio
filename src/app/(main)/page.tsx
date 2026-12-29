@@ -8,6 +8,7 @@ import {
   Icon,
   LetterFx,
   Line,
+  Media,
   Row,
   Schema,
   ScrollToTop,
@@ -309,6 +310,24 @@ export default function Home() {
                     {project.period}
                   </Tag>
                 </Row>
+
+                {project.image && (
+                  <Media
+                    src={project.image}
+                    alt={project.imageAlt || project.title}
+                    aspectRatio="16 / 9"
+                    objectFit={project.imageFit}
+                    radius="m"
+                    border="neutral-alpha-medium"
+                    style={
+                      project.imageFit === "contain"
+                        ? { background: "#ffffff" }
+                        : undefined
+                    }
+                    enlarge
+                    sizes="(max-width: 768px) 100vw, 800px"
+                  />
+                )}
 
                 <Grid columns="3" s={{ columns: 1 }} gap="12" fillWidth>
                   {project.metrics.map((stat) => (

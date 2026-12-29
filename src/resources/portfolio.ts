@@ -102,6 +102,9 @@ export const portfolio = {
       title: "Visual Vocabulary Agent",
       role: "AI Engineer · Personal Project",
       period: "Jun. 2026 – Present",
+      image: "/images/projects/visual-vocab-agent.jpg",
+      imageAlt: "YOLO11n ONNX object detection output on a Hanoi street scene",
+      imageFit: "cover" as const,
       metrics: [
         { value: "32 ms", label: "p50 CPU Latency (YOLO11n)" },
         { value: "-45%", label: "Warm Decode Latency" },
@@ -116,13 +119,16 @@ export const portfolio = {
         "Implemented SQL-backed long-term learner memory for adaptive lessons and quizzes, verified by 108 automated unit tests.",
       ],
       tags: ["YOLO11n ONNX", "llama.cpp", "Qwen2.5", "MediaPipe", "Gemini Flash", "SQL"],
-      github: "https://github.com/phamvannhattruong",
+      github: "https://github.com/phamvannhattruong/Visual-Vocabulary-Agent",
       demo: "",
     },
     {
       title: "Web-Scraped AI Job Attribute Classifier",
       role: "Machine Learning Engineer · Personal Project",
       period: "Sep. 2026 – Nov. 2026",
+      image: "/images/projects/ai-job-classifier.png",
+      imageAlt: "Tuned XGBoost evaluation confusion matrix from MLflow",
+      imageFit: "contain" as const,
       metrics: [
         { value: "+7.5%", label: "Test Macro-F1 (0.681)" },
         { value: "+10.2%", label: "Test Accuracy (73.5%)" },
@@ -136,13 +142,17 @@ export const portfolio = {
         "Containerized FastAPI, Streamlit, and Prometheus via Docker Compose with ruff, 15 pytest tests, weekly GitHub Actions CT, and Data/NLP Drift monitoring (KS-test, PSI, TVD, OOV).",
       ],
       tags: ["XGBoost", "MLflow", "DVC", "FastAPI", "Docker", "Prometheus", "Optuna"],
-      github: "https://github.com/phamvannhattruong",
+      github:
+        "https://github.com/phamvannhattruong/Web-Scraped-AI-Job-Product-Attribute-Classifier",
       demo: "",
     },
     {
       title: "Football Player Detection, Tracking & Live Analytics",
       role: "Computer Vision Developer · Personal Project",
       period: "Sep. 2025 – Nov. 2025",
+      image: "/images/projects/football-tracking.jpg",
+      imageAlt: "YOLOv8 and BoT-SORT multi-object football player tracking output",
+      imageFit: "cover" as const,
       metrics: [
         { value: "-83%", label: "Player ID Fragmentation" },
         { value: "100%", label: "Ghost Tracks Eliminated" },
@@ -156,7 +166,8 @@ export const portfolio = {
         "Built a real-time MJPEG streaming web UI (ThreadingHTTPServer, OpenCV) computing live distance covered (m) with camera-motion cancellation and ball touch counts via a foot-proximity cooldown state machine.",
       ],
       tags: ["YOLOv8", "BoT-SORT", "ByteTrack", "OpenCV", "Optical Flow", "Python"],
-      github: "https://github.com/phamvannhattruong",
+      github:
+        "https://github.com/phamvannhattruong/Detecting-and-tracking-football-player",
       demo: "",
     },
   ],
