@@ -20,8 +20,7 @@ import { portfolio } from "@/resources/portfolio";
 import { baseURL, meta } from "@/resources/seo";
 
 export default function Home() {
-  const { person, highlights, skills, experience, projects, education } =
-    portfolio;
+  const { person, skills, experience, projects, education } = portfolio;
 
   return (
     <Column fillWidth minHeight="100vh" horizontal="center">
@@ -110,37 +109,6 @@ export default function Home() {
               Email
             </Button>
           </Row>
-
-          {/* Key Quantitative Highlights */}
-          <Grid
-            columns="4"
-            m={{ columns: 2 }}
-            s={{ columns: 2 }}
-            gap="12"
-            fillWidth
-            marginTop="24"
-          >
-            {highlights.map((stat) => (
-              <Card
-                key={stat.label}
-                padding="20"
-                radius="l"
-                direction="column"
-                horizontal="center"
-                align="center"
-                gap="4"
-                border="neutral-alpha-medium"
-                background="surface"
-              >
-                <Heading variant="heading-strong-xl" onBackground="brand-weak">
-                  {stat.value}
-                </Heading>
-                <Text variant="label-default-xs" onBackground="neutral-weak">
-                  {stat.label}
-                </Text>
-              </Card>
-            ))}
-          </Grid>
         </Column>
 
         {/* About & Technical Skills */}
@@ -266,6 +234,22 @@ export default function Home() {
                   </Column>
                 </Row>
 
+                {"metrics" in item && item.metrics && (
+                  <Row gap="8" wrap>
+                    {item.metrics.map((m) => (
+                      <Badge
+                        key={m.label}
+                        textVariant="code-default-xs"
+                        border="brand-alpha-medium"
+                        onBackground="brand-weak"
+                        fitWidth
+                      >
+                        {m.value} {m.label}
+                      </Badge>
+                    ))}
+                  </Row>
+                )}
+
                 <Column gap="8">
                   {item.bullets.map((bullet) => (
                     <Row key={bullet} gap="8" vertical="start">
@@ -326,14 +310,32 @@ export default function Home() {
                   </Tag>
                 </Row>
 
-                <Badge
-                  textVariant="code-default-xs"
-                  border="brand-alpha-medium"
-                  onBackground="brand-weak"
-                  fitWidth
-                >
-                  {project.metric}
-                </Badge>
+                <Grid columns="3" s={{ columns: 1 }} gap="12" fillWidth>
+                  {project.metrics.map((stat) => (
+                    <Card
+                      key={stat.label}
+                      padding="16"
+                      radius="m"
+                      direction="column"
+                      gap="4"
+                      border="brand-alpha-weak"
+                      background="neutral-alpha-weak"
+                    >
+                      <Heading
+                        variant="heading-strong-l"
+                        onBackground="brand-weak"
+                      >
+                        {stat.value}
+                      </Heading>
+                      <Text
+                        variant="label-default-xs"
+                        onBackground="neutral-weak"
+                      >
+                        {stat.label}
+                      </Text>
+                    </Card>
+                  ))}
+                </Grid>
 
                 <Text variant="body-default-m" onBackground="neutral-medium">
                   {project.description}

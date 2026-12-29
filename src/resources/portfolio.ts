@@ -23,13 +23,6 @@ export const portfolio = {
     { label: "Contact", href: "#contact" },
   ],
 
-  highlights: [
-    { value: "95%", label: "Product Detection Accuracy" },
-    { value: "-83%", label: "Player ID Fragmentation" },
-    { value: "-45%", label: "Warm Decode Latency" },
-    { value: "1st Prize", label: "Applied AI Research Award" },
-  ],
-
   skills: [
     {
       category: "Languages",
@@ -92,6 +85,10 @@ export const portfolio = {
       company: "Rikai Technology",
       location: "Da Nang, Vietnam",
       period: "Feb. 2026 – Aug. 2026",
+      metrics: [
+        { value: "95%", label: "Detection Accuracy" },
+        { value: "+15%", label: "Precision Gain" },
+      ],
       bullets: [
         "Trained and benchmarked object detectors for product recognition, achieving 95% accuracy and optimizing inference graphs with ONNX and TensorRT.",
         "Addressed class imbalance with a custom Focal and Cross-Entropy loss and Stratified Group K-Fold validation, improving model precision by 15%.",
@@ -105,7 +102,11 @@ export const portfolio = {
       title: "Visual Vocabulary Agent",
       role: "AI Engineer · Personal Project",
       period: "Jun. 2026 – Present",
-      metric: "32 ms p50 CPU · -45% decode latency · 108 tests",
+      metrics: [
+        { value: "32 ms", label: "p50 CPU Latency (YOLO11n)" },
+        { value: "-45%", label: "Warm Decode Latency" },
+        { value: "108", label: "Automated Unit Tests" },
+      ],
       description:
         "4-agent CPU-first multimodal learning system (Detect, Teacher, Voice, Chat) combining real-time object detection, audio-visual IPA pronunciation assessment, and quantized local LLM inference.",
       bullets: [
@@ -122,7 +123,11 @@ export const portfolio = {
       title: "Web-Scraped AI Job Attribute Classifier",
       role: "Machine Learning Engineer · Personal Project",
       period: "Sep. 2026 – Nov. 2026",
-      metric: "+7.5% Macro-F1 · +10.2% Accuracy · Full MLOps",
+      metrics: [
+        { value: "+7.5%", label: "Test Macro-F1 (0.681)" },
+        { value: "+10.2%", label: "Test Accuracy (73.5%)" },
+        { value: "4,610", label: "Live Job Postings Scraped" },
+      ],
       description:
         "End-to-end MLOps pipeline scraping, validating, classifying, and monitoring live AI job postings with automated continuous training and drift detection.",
       bullets: [
@@ -138,7 +143,11 @@ export const portfolio = {
       title: "Football Player Detection, Tracking & Live Analytics",
       role: "Computer Vision Developer · Personal Project",
       period: "Sep. 2025 – Nov. 2025",
-      metric: "-83% ID fragmentation · 0 ghost tracks · Live MJPEG",
+      metrics: [
+        { value: "-83%", label: "Player ID Fragmentation" },
+        { value: "100%", label: "Ghost Tracks Eliminated" },
+        { value: "97%+", label: "Frames Tracking 15+ Players" },
+      ],
       description:
         "Real-time multi-object detection, tracking, and match analytics system computing live player distance covered and ball touch counts from broadcast footage.",
       bullets: [
