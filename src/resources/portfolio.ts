@@ -150,8 +150,8 @@ export const portfolio = {
       title: "Football Player Detection, Tracking & Live Analytics",
       role: "Computer Vision Developer · Personal Project",
       period: "Sep. 2025 – Nov. 2025",
-      image: "/images/projects/football-tracking.jpg",
-      imageAlt: "YOLOv8 and BoT-SORT multi-object football player tracking output",
+      image: "/images/projects/football-tracking-dashboard.png",
+      imageAlt: "Football Player Detection & Tracking BoT-SORT Live web dashboard with real-time stream and player stats",
       imageFit: "cover" as const,
       metrics: [
         { value: "-83%", label: "Player ID Fragmentation" },
