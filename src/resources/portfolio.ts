@@ -102,8 +102,8 @@ export const portfolio = {
       title: "Visual Vocabulary Agent",
       role: "AI Engineer · Personal Project",
       period: "Jun. 2026 – Present",
-      image: "/images/projects/visual-vocab-agent.jpg",
-      imageAlt: "YOLO11n ONNX object detection output on a Hanoi street scene",
+      image: "/images/projects/visual-vocab-agent-dashboard.png",
+      imageAlt: "VVA Studio web dashboard showing visual vocabulary detection, IPA acoustic lab, and AI tutor",
       imageFit: "cover" as const,
       metrics: [
         { value: "32 ms", label: "p50 CPU Latency (YOLO11n)" },
