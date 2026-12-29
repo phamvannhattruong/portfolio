@@ -31,7 +31,7 @@ export default function RootLayout({
     <Flex
       suppressHydrationWarning
       as="html"
-      lang="vi"
+      lang="en"
       fillWidth
       className={classNames(
         fonts.heading.variable,

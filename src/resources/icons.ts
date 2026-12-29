@@ -8,6 +8,9 @@ import {
   HiOutlineMapPin,
   HiOutlineSparkles,
   HiOutlineGlobeAlt,
+  HiOutlineAcademicCap,
+  HiOutlineTrophy,
+  HiOutlinePhone,
 } from "react-icons/hi2";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
@@ -20,6 +23,9 @@ export const iconLibrary: Record<string, IconType> = {
   location: HiOutlineMapPin,
   sparkles: HiOutlineSparkles,
   globe: HiOutlineGlobeAlt,
+  academic: HiOutlineAcademicCap,
+  trophy: HiOutlineTrophy,
+  phone: HiOutlinePhone,
   github: FaGithub,
   linkedin: FaLinkedin,
 };
@@ -37,6 +43,9 @@ declare module "@once-ui-system/core" {
     location: true;
     sparkles: true;
     globe: true;
+    academic: true;
+    trophy: true;
+    phone: true;
     github: true;
     linkedin: true;
   }

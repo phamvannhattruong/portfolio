@@ -20,7 +20,8 @@ import { portfolio } from "@/resources/portfolio";
 import { baseURL, meta } from "@/resources/seo";
 
 export default function Home() {
-  const { person, skills, projects, experience } = portfolio;
+  const { person, highlights, skills, experience, projects, education } =
+    portfolio;
 
   return (
     <Column fillWidth minHeight="100vh" horizontal="center">
@@ -48,8 +49,7 @@ export default function Home() {
           horizontal="center"
           align="center"
           gap="24"
-          paddingTop="40"
-          paddingBottom="24"
+          paddingTop="32"
         >
           <Badge
             textVariant="code-default-s"
@@ -83,137 +83,282 @@ export default function Home() {
 
           <Row gap="12" wrap horizontal="center" marginTop="8">
             <Button href="#projects" variant="primary" size="m" arrowIcon>
-              Xem dự án
-            </Button>
-            <Button
-              href="#contact"
-              variant="secondary"
-              size="m"
-              prefixIcon="email"
-            >
-              Liên hệ
+              View Projects
             </Button>
             <Button
               href={person.github}
-              variant="tertiary"
+              variant="secondary"
               size="m"
               prefixIcon="github"
             >
               GitHub
             </Button>
+            <Button
+              href={person.linkedin}
+              variant="secondary"
+              size="m"
+              prefixIcon="linkedin"
+            >
+              LinkedIn
+            </Button>
+            <Button
+              href={`mailto:${person.email}`}
+              variant="tertiary"
+              size="m"
+              prefixIcon="email"
+            >
+              Email
+            </Button>
           </Row>
+
+          {/* Key Quantitative Highlights */}
+          <Grid
+            columns="4"
+            m={{ columns: 2 }}
+            s={{ columns: 2 }}
+            gap="12"
+            fillWidth
+            marginTop="24"
+          >
+            {highlights.map((stat) => (
+              <Card
+                key={stat.label}
+                padding="20"
+                radius="l"
+                direction="column"
+                horizontal="center"
+                align="center"
+                gap="4"
+                border="neutral-alpha-medium"
+                background="surface"
+              >
+                <Heading variant="heading-strong-xl" onBackground="brand-weak">
+                  {stat.value}
+                </Heading>
+                <Text variant="label-default-xs" onBackground="neutral-weak">
+                  {stat.label}
+                </Text>
+              </Card>
+            ))}
+          </Grid>
         </Column>
 
-        {/* About & Skills Section */}
+        {/* About & Technical Skills */}
         <Column id="about" fillWidth gap="24">
           <Column gap="8">
             <Text variant="code-default-xs" onBackground="brand-weak">
-              01 / GIỚI THIỆU
+              01 / ABOUT &amp; SKILLS
             </Text>
             <Heading as="h2" variant="display-strong-xs">
-              Về mình & Công nghệ
+              Engineering Summary &amp; Technical Stack
             </Heading>
           </Column>
 
-          <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth>
-            <Card
-              padding="24"
-              radius="l"
-              direction="column"
-              gap="16"
-              border="neutral-alpha-medium"
-              background="surface"
-            >
+          <Card
+            padding="24"
+            radius="l"
+            direction="column"
+            gap="16"
+            border="neutral-alpha-medium"
+            background="surface"
+            fillWidth
+          >
+            <Row gap="8" vertical="center">
+              <Icon name="sparkles" size="s" onBackground="brand-weak" />
+              <Heading as="h3" variant="heading-strong-s">
+                Professional Summary
+              </Heading>
+            </Row>
+            <Text variant="body-default-m" onBackground="neutral-weak">
+              {person.about}
+            </Text>
+            <Row gap="16" wrap vertical="center" marginTop="4">
               <Row gap="8" vertical="center">
-                <Icon name="sparkles" size="s" onBackground="brand-weak" />
-                <Heading as="h3" variant="heading-strong-s">
-                  Đôi nét về bản thân
-                </Heading>
-              </Row>
-              <Text variant="body-default-m" onBackground="neutral-weak">
-                {person.about}
-              </Text>
-              <Row gap="8" vertical="center" marginTop="8">
                 <Icon name="location" size="xs" onBackground="neutral-weak" />
                 <Text variant="label-default-s" onBackground="neutral-weak">
                   {person.location}
                 </Text>
               </Row>
-            </Card>
-
-            <Card
-              padding="24"
-              radius="l"
-              direction="column"
-              gap="20"
-              border="neutral-alpha-medium"
-              background="surface"
-            >
               <Row gap="8" vertical="center">
-                <Icon name="code" size="s" onBackground="brand-weak" />
-                <Heading as="h3" variant="heading-strong-s">
-                  Tech Stack
-                </Heading>
+                <Icon name="email" size="xs" onBackground="neutral-weak" />
+                <Text variant="label-default-s" onBackground="neutral-weak">
+                  {person.email}
+                </Text>
               </Row>
+            </Row>
+          </Card>
 
-              <Column gap="16">
-                {skills.map((group) => (
-                  <Column key={group.category} gap="8">
-                    <Text variant="label-strong-xs" onBackground="neutral-weak">
-                      {group.category}
-                    </Text>
-                    <Row gap="8" wrap>
-                      {group.items.map((skill) => (
-                        <Tag key={skill} size="s" scheme="neutral">
-                          {skill}
-                        </Tag>
-                      ))}
-                    </Row>
-                  </Column>
-                ))}
-              </Column>
-            </Card>
+          <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth>
+            {skills.map((group) => (
+              <Card
+                key={group.category}
+                padding="24"
+                radius="l"
+                direction="column"
+                gap="16"
+                border="neutral-alpha-medium"
+                background="surface"
+              >
+                <Row gap="8" vertical="center">
+                  <Icon name="code" size="s" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-s">
+                    {group.category}
+                  </Heading>
+                </Row>
+                <Row gap="8" wrap>
+                  {group.items.map((skill) => (
+                    <Tag key={skill} size="s" scheme="neutral">
+                      {skill}
+                    </Tag>
+                  ))}
+                </Row>
+              </Card>
+            ))}
           </Grid>
         </Column>
 
-        {/* Projects Section */}
-        <Column id="projects" fillWidth gap="24">
+        {/* Experience Section */}
+        <Column id="experience" fillWidth gap="24">
           <Column gap="8">
             <Text variant="code-default-xs" onBackground="brand-weak">
-              02 / DỰ ÁN NỔI BẬT
+              02 / EXPERIENCE
             </Text>
             <Heading as="h2" variant="display-strong-xs">
-              Một số sản phẩm đã thực hiện
+              Industry &amp; Research Experience
             </Heading>
           </Column>
 
-          <Grid columns="3" m={{ columns: 2 }} s={{ columns: 1 }} gap="16" fillWidth>
+          <Column gap="16" fillWidth>
+            {experience.map((item) => (
+              <Card
+                key={`${item.company}-${item.period}`}
+                padding="24"
+                radius="l"
+                direction="column"
+                gap="16"
+                border="neutral-alpha-medium"
+                background="surface"
+                fillWidth
+              >
+                <Row horizontal="between" vertical="center" wrap gap="12">
+                  <Column gap="4">
+                    <Row gap="8" vertical="center" wrap>
+                      <Icon
+                        name="briefcase"
+                        size="s"
+                        onBackground="brand-weak"
+                      />
+                      <Heading as="h3" variant="heading-strong-m">
+                        {item.company}
+                      </Heading>
+                    </Row>
+                    <Text variant="label-default-m" onBackground="brand-weak">
+                      {item.role}
+                    </Text>
+                  </Column>
+                  <Column align="right" gap="4">
+                    <Tag size="s" scheme="neutral">
+                      {item.period}
+                    </Tag>
+                    <Text variant="label-default-xs" onBackground="neutral-weak">
+                      {item.location}
+                    </Text>
+                  </Column>
+                </Row>
+
+                <Column gap="8">
+                  {item.bullets.map((bullet) => (
+                    <Row key={bullet} gap="8" vertical="start">
+                      <Text
+                        variant="body-default-s"
+                        onBackground="brand-weak"
+                      >
+                        •
+                      </Text>
+                      <Text
+                        variant="body-default-s"
+                        onBackground="neutral-weak"
+                      >
+                        {bullet}
+                      </Text>
+                    </Row>
+                  ))}
+                </Column>
+              </Card>
+            ))}
+          </Column>
+        </Column>
+
+        {/* Featured Projects Section */}
+        <Column id="projects" fillWidth gap="24">
+          <Column gap="8">
+            <Text variant="code-default-xs" onBackground="brand-weak">
+              03 / FEATURED PROJECTS
+            </Text>
+            <Heading as="h2" variant="display-strong-xs">
+              Applied AI, Computer Vision &amp; MLOps
+            </Heading>
+          </Column>
+
+          <Column gap="20" fillWidth>
             {projects.map((project) => (
               <Card
                 key={project.title}
                 padding="24"
                 radius="l"
                 direction="column"
-                vertical="between"
                 gap="20"
                 border="neutral-alpha-medium"
                 background="surface"
+                fillWidth
               >
-                <Column gap="12">
-                  <Row horizontal="between" vertical="center" gap="8">
-                    <Heading as="h3" variant="heading-strong-s">
+                <Row horizontal="between" vertical="center" wrap gap="12">
+                  <Column gap="4">
+                    <Heading as="h3" variant="heading-strong-m">
                       {project.title}
                     </Heading>
-                    <Text variant="code-default-xs" onBackground="neutral-weak">
-                      {project.period}
+                    <Text variant="label-default-s" onBackground="neutral-weak">
+                      {project.role}
                     </Text>
-                  </Row>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
-                    {project.description}
-                  </Text>
+                  </Column>
+                  <Tag size="s" scheme="neutral">
+                    {project.period}
+                  </Tag>
+                </Row>
+
+                <Badge
+                  textVariant="code-default-xs"
+                  border="brand-alpha-medium"
+                  onBackground="brand-weak"
+                  fitWidth
+                >
+                  {project.metric}
+                </Badge>
+
+                <Text variant="body-default-m" onBackground="neutral-medium">
+                  {project.description}
+                </Text>
+
+                <Column gap="8">
+                  {project.bullets.map((bullet) => (
+                    <Row key={bullet} gap="8" vertical="start">
+                      <Text
+                        variant="body-default-s"
+                        onBackground="brand-weak"
+                      >
+                        •
+                      </Text>
+                      <Text
+                        variant="body-default-s"
+                        onBackground="neutral-weak"
+                      >
+                        {bullet}
+                      </Text>
+                    </Row>
+                  ))}
                 </Column>
 
-                <Column gap="16">
+                <Row horizontal="between" vertical="center" wrap gap="12">
                   <Row gap="8" wrap>
                     {project.tags.map((tag) => (
                       <Tag key={tag} size="s" scheme="neutral">
@@ -230,69 +375,81 @@ export default function Home() {
                         size="s"
                         prefixIcon="github"
                       >
-                        Code
+                        GitHub
                       </Button>
                     )}
-                    {project.demo && project.demo !== "#" && (
+                    {project.demo && (
                       <Button
                         href={project.demo}
-                        variant="tertiary"
+                        variant="primary"
                         size="s"
                         suffixIcon="external"
                       >
-                        Demo
+                        Live Demo
                       </Button>
                     )}
                   </Row>
-                </Column>
+                </Row>
               </Card>
             ))}
-          </Grid>
+          </Column>
         </Column>
 
-        {/* Experience Section */}
-        <Column id="experience" fillWidth gap="24">
+        {/* Education & Honors Section */}
+        <Column id="education" fillWidth gap="24">
           <Column gap="8">
             <Text variant="code-default-xs" onBackground="brand-weak">
-              03 / KINH NGHIỆM & HỌC VẤN
+              04 / EDUCATION &amp; HONORS
             </Text>
             <Heading as="h2" variant="display-strong-xs">
-              Hành trình phát triển
+              Academic Background
             </Heading>
           </Column>
 
-          <Column gap="16" fillWidth>
-            {experience.map((item) => (
-              <Card
-                key={`${item.role}-${item.period}`}
-                padding="24"
-                radius="l"
-                direction="column"
-                gap="12"
-                border="neutral-alpha-medium"
-                background="surface"
-                fillWidth
-              >
-                <Row horizontal="between" vertical="center" wrap gap="8">
-                  <Row gap="8" vertical="center">
-                    <Icon name="briefcase" size="s" onBackground="brand-weak" />
-                    <Heading as="h3" variant="heading-strong-s">
-                      {item.role}
-                    </Heading>
-                    <Text variant="body-default-s" onBackground="neutral-weak">
-                      · {item.company}
-                    </Text>
-                  </Row>
-                  <Tag size="s" scheme="neutral">
-                    {item.period}
-                  </Tag>
+          <Card
+            padding="24"
+            radius="l"
+            direction="column"
+            gap="16"
+            border="neutral-alpha-medium"
+            background="surface"
+            fillWidth
+          >
+            <Row horizontal="between" vertical="center" wrap gap="12">
+              <Column gap="4">
+                <Row gap="8" vertical="center">
+                  <Icon name="academic" size="s" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">
+                    {education.school}
+                  </Heading>
                 </Row>
-                <Text variant="body-default-m" onBackground="neutral-weak">
-                  {item.summary}
+                <Text variant="label-default-m" onBackground="neutral-medium">
+                  {education.degree}
                 </Text>
-              </Card>
-            ))}
-          </Column>
+              </Column>
+              <Column align="right" gap="4">
+                <Tag size="s" scheme="neutral">
+                  {education.period}
+                </Tag>
+                <Text variant="label-default-xs" onBackground="neutral-weak">
+                  {education.location}
+                </Text>
+              </Column>
+            </Row>
+
+            <Line background="neutral-alpha-weak" />
+
+            <Column gap="8">
+              {education.honors.map((honor) => (
+                <Row key={honor} gap="8" vertical="center">
+                  <Icon name="trophy" size="s" onBackground="brand-weak" />
+                  <Text variant="body-default-m" onBackground="neutral-strong">
+                    {honor}
+                  </Text>
+                </Row>
+              ))}
+            </Column>
+          </Card>
         </Column>
 
         {/* Contact Section */}
@@ -309,10 +466,10 @@ export default function Home() {
             fillWidth
           >
             <Text variant="code-default-xs" onBackground="brand-weak">
-              04 / LIÊN HỆ
+              05 / CONTACT
             </Text>
             <Heading as="h2" variant="display-strong-xs" wrap="balance">
-              Cùng nhau tạo nên sản phẩm tuyệt vời
+              Let&apos;s build production AI together
             </Heading>
             <Column maxWidth="xs" horizontal="center">
               <Text
@@ -320,7 +477,8 @@ export default function Home() {
                 onBackground="neutral-weak"
                 wrap="balance"
               >
-                Nếu bạn có dự án thú vị, cơ hội hợp tác hoặc chỉ muốn kết nối, đừng ngại gửi email cho mình nhé.
+                Open to AI / Machine Learning Engineer roles, Computer Vision
+                projects, and research collaborations.
               </Text>
             </Column>
             <Row gap="12" wrap horizontal="center" marginTop="8">
@@ -333,12 +491,28 @@ export default function Home() {
                 {person.email}
               </Button>
               <Button
+                href={person.linkedin}
+                variant="secondary"
+                size="m"
+                prefixIcon="linkedin"
+              >
+                LinkedIn
+              </Button>
+              <Button
                 href={person.github}
                 variant="secondary"
                 size="m"
                 prefixIcon="github"
               >
                 GitHub
+              </Button>
+              <Button
+                href={`tel:${person.phone.replace(/[^+\d]/g, "")}`}
+                variant="tertiary"
+                size="m"
+                prefixIcon="phone"
+              >
+                {person.phone}
               </Button>
             </Row>
           </Card>
@@ -352,7 +526,7 @@ export default function Home() {
               © {new Date().getFullYear()} {person.name}. All rights reserved.
             </Text>
             <Text variant="body-default-xs" onBackground="neutral-weak">
-              Built with Next.js & Once UI
+              Built with Next.js &amp; Once UI
             </Text>
           </Row>
         </Column>

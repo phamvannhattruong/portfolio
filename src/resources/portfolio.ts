@@ -1,85 +1,164 @@
 export const portfolio = {
   person: {
-    name: "Phạm Văn Nhật Trường",
-    shortName: "Nhật Trường",
-    role: "Full-Stack Web Developer",
+    name: "Pham Van Nhat Truong",
+    shortName: "Nhat Truong",
+    role: "AI & Machine Learning Engineer",
     tagline:
-      "Xây dựng các ứng dụng web hiện đại, tối ưu hiệu năng và trải nghiệm người dùng tinh tế.",
+      "Building production Computer Vision systems, low-latency ONNX/TensorRT & quantized CPU LLM inference, and end-to-end MLOps pipelines.",
     about:
-      "Mình là lập trình viên đam mê xây dựng sản phẩm web từ giao diện đến hệ thống backend. Mình tập trung vào mã nguồn sạch, kiến trúc rõ ràng và trải nghiệm mượt mà trên mọi thiết bị.",
-    location: "Việt Nam",
-    availability: "Sẵn sàng cho cơ hội mới",
+      "Computer Science graduate specializing in applied AI and Machine Learning engineering. Hands-on experience shipping Computer Vision systems (object detection, multi-object tracking, 3D LiDAR perception), optimizing low-latency inference (ONNX, TensorRT, quantized CPU LLMs), and delivering reliable MLOps pipelines with FastAPI, Docker, MLflow, and CI/CD.",
+    location: "Hanoi & Da Nang, Vietnam",
+    availability: "Open to AI / ML Engineer opportunities",
+    phone: "(+84) 0812054128",
     email: "truongphamnhat2004@gmail.com",
     github: "https://github.com/phamvannhattruong",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://linkedin.com/in/truongphamnhat",
   },
 
   nav: [
-    { label: "Giới thiệu", href: "#about" },
-    { label: "Dự án", href: "#projects" },
-    { label: "Kinh nghiệm", href: "#experience" },
-    { label: "Liên hệ", href: "#contact" },
+    { label: "About", href: "#about" },
+    { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
+    { label: "Education", href: "#education" },
+    { label: "Contact", href: "#contact" },
+  ],
+
+  highlights: [
+    { value: "95%", label: "Product Detection Accuracy" },
+    { value: "-83%", label: "Player ID Fragmentation" },
+    { value: "-45%", label: "Warm Decode Latency" },
+    { value: "1st Prize", label: "Applied AI Research Award" },
   ],
 
   skills: [
     {
-      category: "Frontend",
-      items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Once UI", "HTML / CSS"],
+      category: "Languages",
+      items: ["Python", "C++", "Java", "SQL", "Shell Scripting"],
     },
     {
-      category: "Backend & Database",
-      items: ["Node.js", "REST API", "PostgreSQL", "MongoDB", "Prisma"],
+      category: "Frameworks & Libraries",
+      items: [
+        "PyTorch",
+        "Hugging Face",
+        "YOLO",
+        "Scikit-learn",
+        "XGBoost",
+        "OpenCV",
+        "Pandera",
+        "Optuna",
+      ],
     },
     {
-      category: "Công cụ & Triển khai",
-      items: ["Git & GitHub", "Vercel", "Docker", "CI/CD", "Figma"],
-    },
-  ],
-
-  projects: [
-    {
-      title: "Personal Portfolio",
-      period: "2026",
-      description:
-        "Trang portfolio cá nhân xây dựng bằng Next.js và Once UI Design System, hỗ trợ Dark/Light mode, chuẩn SEO và triển khai tự động trên Vercel.",
-      tags: ["Next.js", "TypeScript", "Once UI", "Vercel"],
-      github: "https://github.com/phamvannhattruong/portfolio",
-      demo: "#",
+      category: "Applied AI",
+      items: [
+        "Vision-Language Models",
+        "Agentic Systems",
+        "Detection & Tracking",
+        "3D LiDAR",
+        "ONNX / TensorRT Optimization",
+      ],
     },
     {
-      title: "Task & Project Manager",
-      period: "2025",
-      description:
-        "Ứng dụng quản lý công việc theo bảng Kanban với kéo thả mượt mà, lọc trạng thái theo thời gian thực và đồng bộ dữ liệu.",
-      tags: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-      github: "https://github.com/phamvannhattruong",
-      demo: "",
-    },
-    {
-      title: "E-Commerce Storefront",
-      period: "2025",
-      description:
-        "Giao diện cửa hàng trực tuyến tối ưu tốc độ tải trang, tích hợp giỏ hàng, tìm kiếm sản phẩm và quy trình thanh toán gọn gàng.",
-      tags: ["Next.js", "Tailwind CSS", "REST API"],
-      github: "https://github.com/phamvannhattruong",
-      demo: "",
+      category: "Tools & MLOps",
+      items: [
+        "Linux",
+        "Git",
+        "Docker",
+        "MLflow",
+        "DVC",
+        "FastAPI",
+        "Prometheus",
+        "GitHub Actions",
+        "CVAT",
+        "Roboflow",
+      ],
     },
   ],
 
   experience: [
     {
-      role: "Full-Stack Developer",
-      company: "Dự án cá nhân & Freelance",
-      period: "2024 — Hiện tại",
-      summary:
-        "Thiết kế, phát triển và triển khai các ứng dụng web hiện đại với React, Next.js và Node.js, chú trọng hiệu năng và khả năng bảo trì.",
+      role: "3D Perception Data Intern (Level 2, Cohort IV)",
+      company: "VinUniversity / VinGroup AI Talent Training Program",
+      location: "Hanoi, Vietnam",
+      period: "Sep. 2026 – Present",
+      bullets: [
+        "Refined pre-annotated 3D bounding boxes in dense LiDAR point clouds, correcting ground-plane alignment and heading (yaw) according to autonomous driving annotation guidelines.",
+        "Adapted Python and Tampermonkey scripts to verify consistent box length, width, and height across sequential frames.",
+        "Audited spatial annotations used as ground truth for autonomous vehicle detection and tracking benchmarks.",
+      ],
     },
     {
-      role: "Sinh viên Công nghệ Thông tin",
-      company: "Đại học",
-      period: "2022 — 2026",
-      summary:
-        "Nền tảng vững chắc về cấu trúc dữ liệu, giải thuật, cơ sở dữ liệu và phát triển phần mềm web full-stack.",
+      role: "AI Engineer Intern",
+      company: "Rikai Technology",
+      location: "Da Nang, Vietnam",
+      period: "Feb. 2026 – Aug. 2026",
+      bullets: [
+        "Trained and benchmarked object detectors for product recognition, achieving 95% accuracy and optimizing inference graphs with ONNX and TensorRT.",
+        "Addressed class imbalance with a custom Focal and Cross-Entropy loss and Stratified Group K-Fold validation, improving model precision by 15%.",
+        "Automated Mosaic, Cutout, and affine augmentation and used progressive unfreezing and cosine annealing during fine-tuning.",
+      ],
     },
   ],
+
+  projects: [
+    {
+      title: "Visual Vocabulary Agent",
+      role: "AI Engineer · Personal Project",
+      period: "Jun. 2026 – Present",
+      metric: "32 ms p50 CPU · -45% decode latency · 108 tests",
+      description:
+        "4-agent CPU-first multimodal learning system (Detect, Teacher, Voice, Chat) combining real-time object detection, audio-visual IPA pronunciation assessment, and quantized local LLM inference.",
+      bullets: [
+        "Hybrid YOLO11n ONNX (32 ms p50 / 42 ms p95 on CPU) + Gemini Flash detector with a Pydantic-validated tool-calling loop (capped at 2 calls / 12 s timeout).",
+        "Audio-Visual IPA assessment across 38/44 phonemes fusing MediaPipe (40 lip landmarks, 3D head-pose guard, Procrustes/DTW) with OpenPronounce INT8 ONNX & CMUdict; pooled FaceLandmarker + SHA-256 cache cut warm decode latency by 45% (101 ms → 56 ms).",
+        "Deployed quantized Qwen2.5-1.5B Q4_K_M (1.12 GB GGUF) via llama.cpp with Piper TTS fallbacks, orchestrated by a thread-safe ModelManager with lazy loading and LRU eviction.",
+        "Implemented SQL-backed long-term learner memory for adaptive lessons and quizzes, verified by 108 automated unit tests.",
+      ],
+      tags: ["YOLO11n ONNX", "llama.cpp", "Qwen2.5", "MediaPipe", "Gemini Flash", "SQL"],
+      github: "https://github.com/phamvannhattruong",
+      demo: "",
+    },
+    {
+      title: "Web-Scraped AI Job Attribute Classifier",
+      role: "Machine Learning Engineer · Personal Project",
+      period: "Sep. 2026 – Nov. 2026",
+      metric: "+7.5% Macro-F1 · +10.2% Accuracy · Full MLOps",
+      description:
+        "End-to-end MLOps pipeline scraping, validating, classifying, and monitoring live AI job postings with automated continuous training and drift detection.",
+      bullets: [
+        "Built a multi-source scraper (Arbeitnow, WeWorkRemotely RSS, Jobicy, Remotive) collecting 4,610 live postings (4,242 cleaned) with Pandera schema validation, DVC versioning, and leak-free label separation.",
+        "Benchmarked 4 ML families (XGBoost, HistGradientBoosting, Logistic Regression, LinearSVC) with 5-fold Stratified CV & Optuna in a TF-IDF/LSA pipeline; lifted Test Macro-F1 by +7.5% (0.606 → 0.681) and Accuracy by +10.2% (63.3% → 73.5%), auto-promoting XGBoost v2 (@champion) in MLflow Registry.",
+        "Containerized FastAPI, Streamlit, and Prometheus via Docker Compose with ruff, 15 pytest tests, weekly GitHub Actions CT, and Data/NLP Drift monitoring (KS-test, PSI, TVD, OOV).",
+      ],
+      tags: ["XGBoost", "MLflow", "DVC", "FastAPI", "Docker", "Prometheus", "Optuna"],
+      github: "https://github.com/phamvannhattruong",
+      demo: "",
+    },
+    {
+      title: "Football Player Detection, Tracking & Live Analytics",
+      role: "Computer Vision Developer · Personal Project",
+      period: "Sep. 2025 – Nov. 2025",
+      metric: "-83% ID fragmentation · 0 ghost tracks · Live MJPEG",
+      description:
+        "Real-time multi-object detection, tracking, and match analytics system computing live player distance covered and ball touch counts from broadcast footage.",
+      bullets: [
+        "Fine-tuned YOLOv8 on custom football footage (player, goalkeeper, referee, ball) with class-agnostic NMS (0.5) and decoupled player/referee trackers to prevent cross-class ID theft.",
+        "Reduced player ID fragmentation by 83% (165 → 28 unique IDs) and eliminated 100% of ≤5-frame ghost tracks (54 → 0) on 750-frame 1080p footage—holding 15+ players across 97%+ of frames—via ByteTrack & BoT-SORT with Sparse Optical Flow GMC.",
+        "Built a real-time MJPEG streaming web UI (ThreadingHTTPServer, OpenCV) computing live distance covered (m) with camera-motion cancellation and ball touch counts via a foot-proximity cooldown state machine.",
+      ],
+      tags: ["YOLOv8", "BoT-SORT", "ByteTrack", "OpenCV", "Optical Flow", "Python"],
+      github: "https://github.com/phamvannhattruong",
+      demo: "",
+    },
+  ],
+
+  education: {
+    school: "Duy Tan University",
+    degree: "Bachelor of Science in Computer Science (Graduated)",
+    location: "Da Nang, Vietnam",
+    period: "Sep. 2022 – Jun. 2026",
+    honors: [
+      "1st Prize – University Scientific Research Award (May 2026) for applied AI research.",
+    ],
+  },
 };
